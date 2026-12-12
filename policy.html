@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy and Setup - Dev Control</title>
+  <meta name="description" content="Privacy policy and one-time setup guide for Dev Control by MindOrbit Labs. Dev Control does not collect, store or share personal information.">
+  <style>
+    :root {
+      --bg: #f4f8f6;
+      --card: #ffffff;
+      --card-line: #e3ece8;
+      --text: #3b4a45;
+      --heading: #12201b;
+      --muted: #6b7a74;
+      --teal: #0f766e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    /* Header, same green-to-teal gradient as the app */
+    .hero {
+      background: linear-gradient(135deg, #10a06f 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 56px 24px 76px;
+    }
+    .hero-inner { max-width: 760px; margin: 0 auto; }
+    .hero h1 {
+      font-size: 2.4rem;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .hero p { margin-top: 8px; font-size: 1rem; opacity: 0.88; }
+
+    /* Curved sheet that overlaps the header, like the app screen */
+    .sheet {
+      position: relative;
+      margin-top: -32px;
+      padding: 28px 16px 56px;
+      background: var(--bg);
+      border-radius: 32px 32px 0 0;
+    }
+    .content { max-width: 760px; margin: 0 auto; }
+
+    .card {
+      margin-bottom: 14px;
+      padding: 20px 22px 6px;
+      background: var(--card);
+      border: 1px solid var(--card-line);
+      border-radius: 22px;
+    }
+
+    .card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+
+    .tile {
+      flex: none;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+    }
+    .tile svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .purple { background: linear-gradient(135deg, #8b5cf6, #6d5ef0); }
+    .pink   { background: linear-gradient(135deg, #f43f8f, #f0577a); }
+    .blue   { background: linear-gradient(135deg, #1aa7ee, #22d3ee); }
+    .green  { background: linear-gradient(135deg, #10a06f, #0f766e); }
+    .amber  { background: linear-gradient(135deg, #f59e0b, #f97316); }
+    .slate  { background: linear-gradient(135deg, #64748b, #475569); }
+
+    h2 { font-size: 1.1rem; line-height: 1.3; font-weight: 700; color: var(--heading); }
+
+    .card p { margin-bottom: 14px; }
+    .card ul { margin: 0 0 14px; padding-left: 1.2rem; }
+    .card li { margin-bottom: 5px; }
+    .card li::marker { color: var(--teal); }
+
+    /* Numbered setup steps */
+    .steps { list-style: none; margin: 0 0 14px; padding: 0; counter-reset: step; }
+    .steps li {
+      position: relative;
+      margin-bottom: 16px;
+      padding-left: 40px;
+      counter-increment: step;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #e1f3ee;
+      color: var(--teal);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .code {
+      margin-top: 10px;
+      padding: 14px 16px;
+      background: #10231f;
+      border-radius: 14px;
+      color: #d6f5ea;
+      font: 0.85rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+    .copy {
+      margin-top: 10px;
+      padding: 7px 16px;
+      border: 0;
+      border-radius: 999px;
+      background: #e1f3ee;
+      color: var(--teal);
+      font: 600 0.85rem system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      cursor: pointer;
+    }
+    .copy:focus-visible { outline: 3px solid rgba(15, 118, 110, 0.4); outline-offset: 3px; }
+
+    .note {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    a { color: var(--teal); font-weight: 600; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid rgba(15, 118, 110, 0.4); outline-offset: 3px; border-radius: 3px; }
+
+    footer {
+      max-width: 760px;
+      margin: 28px auto 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 44px 20px 68px; }
+      .hero h1 { font-size: 2rem; }
+      .card { padding: 18px 18px 4px; border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Privacy Policy</h1>
+      <p>Dev Control &middot; Last updated December 12, 2026</p>
+    </div>
+  </header>
+
+  <main class="sheet">
+    <div class="content">
+
+      <section class="card">
+        <div class="card-head">
+          <span class="tile green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h2>Summary</h2>
+        </div>
+        <p>Dev Control does not collect, store or share any personal information, and it uses no third-party analytics or advertising services.</p>
+        <p>Dev Control is an Android app made by <a href="https://play.google.com/store/apps/developer?id=MindOrbit+Labs">MindOrbit Labs</a>.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="tile purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+          <h2>What the app does</h2>
+        </div>
+        <p>Dev Control gives you quick switches for Developer Options, USB Debugging and Wireless Debugging, and a button to open a scanner for wireless debugging. It changes these settings on your own device only when you ask it to.</p>
+      </section>
+
+      <section class="card" id="setup">
+        <div class="card-head">
+          <span class="tile blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg></span>
+          <h2>One-time setup</h2>
+        </div>
+        <p>Dev Control needs a one-time setup before its switches work. You give it one permission from a computer, using ADB.</p>
+        <ol class="steps">
+          <li><strong>Turn on Developer options.</strong> On your phone, open Settings, then About phone, and tap Build number seven times.</li>
+          <li><strong>Turn on USB debugging.</strong> Open Settings, then Developer options, and switch on USB debugging.</li>
+          <li><strong>Connect to a computer.</strong> Plug your phone into a computer that has Android platform tools (ADB) installed. Tap Allow when the phone asks to allow USB debugging.</li>
+          <li>
+            <strong>Run this command</strong> in a terminal on the computer:
+            <div class="code" id="cmd">adb shell pm grant com.devcontrol.android android.permission.WRITE_SECURE_SETTINGS</div>
+            <button type="button" class="copy" id="copy">Copy command</button>
+          </li>
+          <li><strong>Open Dev Control.</strong> The switches now work.</li>
+        </ol>
+        <p class="note">You only need to do this once. Run it again if you uninstall and reinstall the app. If the command fails on a Xiaomi, Redmi or POCO phone, also turn on "USB debugging (Security settings)" in Developer options.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="tile blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+          <h2>Information</h2>
+        </div>
+        <p>Dev Control does not collect:</p>
+        <ul>
+          <li>Name</li>
+          <li>Email address</li>
+          <li>Phone number</li>
+          <li>Location</li>
+          <li>Contacts</li>
+          <li>Photos or media files</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="tile pink"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>
+          <h2>Permissions</h2>
+        </div>
+        <p>Dev Control needs the Android permission <strong>WRITE_SECURE_SETTINGS</strong>. You grant it yourself, once, with the ADB command in the setup guide above. The app uses it only to switch Developer Options, USB Debugging and Wireless Debugging on or off when you ask it to, and never to collect personal information.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="tile amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span>
+          <h2>Sharing and third parties</h2>
+        </div>
+        <p>No personal information is sold, rented or shared with anyone. The app does not use third-party analytics, advertising or cloud services that collect user data. Because no personal information is collected, none is stored on any server.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="tile green"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <h2>Contact</h2>
+        </div>
+        <p>Questions about this policy? Email <a href="https://play.google.com/store/apps/developer?id=MindOrbit+Labs">MindOrbit Labs</a> at <a href="mailto:abhishekgupta766853@gmail.com">abhishekgupta766853@gmail.com</a>.</p>
+      </section>
+
+    </div>
+
+    <footer>&copy; 2026 Dev Control &middot; Android app by <a href="https://play.google.com/store/apps/developer?id=MindOrbit+Labs">MindOrbit Labs</a></footer>
+  </main>
+
+  <script>
+    document.getElementById('copy').addEventListener('click', function () {
+      var button = this;
+      var text = document.getElementById('cmd').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          button.textContent = 'Copied';
+          setTimeout(function () { button.textContent = 'Copy command'; }, 1500);
+        }, function () {});
+      }
+    });
+  </script>
+
+</body>
+</html>
